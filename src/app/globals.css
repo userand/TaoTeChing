@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-parchment: #f5f0e8;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #4a4a4a;
+  --color-ink-lighter: #8a8578;
+  --color-ink-faint: #c8c0b4;
+  --color-warm-white: #faf8f4;
+  --color-accent: #8b4513;
+  --color-accent-light: #a0522d;
+  --color-divider: #e0d8cc;
+  --color-card: #ffffff;
+  --color-card-hover: #faf8f4;
+  --background: var(--color-parchment);
+  --foreground: var(--color-ink);
+}
+
+.dark {
+  --color-parchment: #0d0d0d;
+  --color-ink: #e8e0d4;
+  --color-ink-light: #b8b0a4;
+  --color-ink-lighter: #7a7468;
+  --color-ink-faint: #3a3632;
+  --color-warm-white: #141210;
+  --color-accent: #c4915a;
+  --color-accent-light: #d4a16a;
+  --color-divider: #2a2622;
+  --color-card: #1a1816;
+  --color-card-hover: #222018;
+  --background: var(--color-parchment);
+  --foreground: var(--color-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', serif;
+  --font-serif-en: 'EB Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'EB Garamond', Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-faint) transparent;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'EB Garamond', 'Noto Serif SC', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ink wash texture overlay */
+.ink-texture {
+  position: relative;
+}
+.ink-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 69, 19, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 69, 19, 0.02) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Elegant scroll indicator */
+.scroll-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+/* Chinese text styling */
+.cn-text {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  letter-spacing: 0.05em;
+  line-height: 2;
+}
+
+.en-text {
+  font-family: 'EB Garamond', Georgia, serif;
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+}
+
+/* Pinyin styling */
+.pinyin-text {
+  font-family: 'EB Garamond', Georgia, serif;
+  color: var(--color-ink-lighter);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Elegant horizontal rule */
+.dao-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-ink-faint),
+    var(--color-ink-lighter),
+    var(--color-ink-faint),
+    transparent
+  );
+  margin: 2rem auto;
+  max-width: 200px;
+}
+
+/* Vertical writing for decorative elements */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Page transition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fadeIn 0.6s ease-out 0.1s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeIn 0.6s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-3 {
+  animation: fadeIn 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* Hover effect for chapter cards */
+.chapter-card {
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-divider);
+}
+.chapter-card:hover {
+  border-color: var(--color-ink-lighter);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+.dark .chapter-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(139, 69, 19, 0.15);
+  color: inherit;
+}
+
+/* Ruby pinyin annotation */
+.ruby-pinyin {
+  line-height: 2.8;
+}
+
+.ruby-pinyin ruby {
+  ruby-align: center;
+}
+
+.ruby-pinyin rt {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.45em;
+  color: var(--color-ink-lighter);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Noise grain texture */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
